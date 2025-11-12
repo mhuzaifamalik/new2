@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="csss/css.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Poppins:wght@400;500;600;700&family=Lato:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+    <style>
+        :root {
+            --primary-color: #131E24;
+            --secondary-color: #f7de58;
+            --accent-color: #209346;
+            --text-light: #ffffff;
+            --text-dark: #242424;
+            --ios-blue: #007AFF;
+            --ios-gray: #F2F2F7;
+            --ios-card-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: 'Lato', Arial, Helvetica, sans-serif;
+            background-color: #010f18 !important;
+            color: #777;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* iOS Style Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Header Styles */
+        .site-header {
+            background-color: var(--primary-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .header-container {
+            max-width: 1222px;
+            margin: 0 auto;
+            padding: 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100px;
+        }
+
+
+        .site-logo {
+            padding: 10px 0;
+            transition: transform 0.3s ease;
+        }
+
+        .site-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .site-logo img {
+            max-width: 60px;
+            height: auto;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Navigation */
+        .main-nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        .main-nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+            padding: 5px 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .main-sub {
+            background-color: #fff;
+            padding: 125px 0;
+            border-radius: 25px;
+        }
+
+        .main-nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Marquee Banner */
+        .marquee-banner {
+            background-color: #8632da !important;
+            border-top: 5px solid black;
+            border-bottom: 5px solid black;
+            border-style: double;
+            padding: 15px 0;
+            margin-top: 70px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .marquee-content {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff !important;
+            white-space: nowrap;
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+            will-change: transform;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1222px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #8633de;
+            font-size: 2.5rem;
+            display: inline-block;
+            padding: 0 20px;
+            background-color: #010f18;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--primary-color);
+            z-index: 0;
+        }
+
+        /* Featured Image */
+        .featured-image {
+            width: 100%;
+            max-width: 1265px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 12px;
+            box-shadow: var(--ios-card-shadow);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .featured-image:hover {
+            transform: scale(1.02) translateY(-5px);
+        }
+
+        /* Audio Player Section - iOS Style */
+        .audio-section {
+            background-color: var(--ios-gray);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 60px 40px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            box-shadow: var(--ios-card-shadow);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.6s ease;
+        }
+
+        .audio-section.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .audio-player {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 25px;
+            background-color: white;
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .audio-player::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+        }
+
+        .audio-player:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .audio-control {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            border-radius: 50%;
+            background-color: var(--ios-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+        }
+
+        .audio-control i {
+            margin-left: 5px;
+            /* Play icon offset */
+        }
+
+        .audio-control:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .audio-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .audio-instruction {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        /* New Featured Articles Section */
+        .featured-articles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--ios-card-shadow);
+            transition: all 0.4s ease;
+            transform: translateY(30px);
+            opacity: 0;
+        }
+
+        .article-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .article-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .article-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .article-card-content {
+            padding: 20px;
+        }
+
+        .article-card h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .article-card p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .article-card .read-more {
+            display: inline-block;
+            color: #5E2E96;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .article-card .read-more:hover {
+            color: var(--primary-color);
+        }
+
+        /* Article Section */
+        .article-section {
+            margin: 80px 0;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--ios-card-shadow);
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.6s ease;
+        }
+
+        .article-section.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .article-image {
+            width: 100%;
+            max-width: 1536px;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border-radius: 12px;
+            box-shadow: var(--ios-card-shadow);
+            transition: transform 0.5s ease;
+        }
+
+        .article-image:hover {
+            transform: scale(1.02);
+        }
+
+        .article-title {
+            font-family: 'Abril Fatface', serif;
+            font-weight: 400;
+            color: var(--secondary-color);
+            text-align: center;
+            font-size: 2.2rem;
+            margin: 30px 0;
+            line-height: 1.2;
+        }
+
+        .article-title a {
+            color: #010f18 !important;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            background: #8733db;
+            padding: 12px 15px;
+            border-radius: 25px;
+        }
+
+        .article-title a:hover {
+            color: var(--accent-color);
+        }
+
+        .ad-button {
+            display: block;
+            max-width: 275px;
+            height: auto;
+            margin: 30px auto;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .ad-button:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* New Newsletter Section */
+        .newsletter-section {
+            background: #010f18;
+            border-radius: 16px;
+            padding: 40px;
+            margin: 60px 0;
+            color: white;
+            text-align: center;
+
+            overflow: hidden;
+            position: relative;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.6s ease;
+        }
+
+        .newsletter-section.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .newsletter-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(247, 222, 88, 0.1) 0%, rgba(247, 222, 88, 0) 70%);
+            z-index: 0;
+        }
+
+        .newsletter-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-section h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .newsletter-section p {
+            max-width: 600px;
+            margin: 0 auto 25px;
+            font-size: 1.1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 50px;
+            padding: 0 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background-color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Categories Section */
+        .categories-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin: 60px 0;
+            box-shadow: var(--ios-card-shadow);
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.6s ease;
+        }
+
+        .categories-section.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .categories-title {
+            font-size: 28px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .category-list {
+            list-style: none;
+            display: grid;
+
+            gap: 0px;
+        }
+
+        .category-item {
+            /* margin-bottom: 15px; */
+            position: relative;
+            /* padding-left: 30px; */
+            display: flex;
+            align-content: center;
+            white-space: nowrap;
+            justify-content: center;
+        }
+
+
+
+        .category-item h3 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .category-item a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            padding: 8px 0;
+            font-size: 22px;
+        }
+
+        .category-item a:hover {
+            color: var(--ios-blue);
+        }
+
+        .usc-title {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+
+        .usc-title span:nth-child(1) {
+            color: var(--secondary-color);
+        }
+
+        .usc-title span:nth-child(2) {
+            color: #8633d8;
+        }
+
+        .usc-title span:nth-child(3) {
+            color: var(--accent-color);
+        }
+
+        .usc-title span:nth-child(4) {
+            color: #1447fc;
+        }
+
+        /* New Testimonials Section */
+        .testimonials-section {
+            margin: 80px 0;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.6s ease;
+        }
+
+        .testimonials-section.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--ios-card-shadow);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 5rem;
+            font-family: 'Abril Fatface', serif;
+            color: rgba(247, 222, 88, 0.1);
+            line-height: 1;
+        }
+
+        .testimonial-content {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .author-info h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: #010f18 !important;
+            color: var(--text-light);
+            text-align: center;
+            padding: 50px 0 30px;
+            margin-top: 80px;
+            position: relative;
+        }
+
+        .site-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+        }
+
+        .footer-container {
+            max-width: 1222px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .back-to-top {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            border-radius: 50%;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .header-container {
+                flex-direction: column;
+                padding: 10px;
+                height: auto;
+            }
+
+            .main-nav {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .marquee-content {
+                font-size: 18px;
+            }
+
+            .audio-section {
+                margin: 40px 20px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form button {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .article-title {
+                font-size: 1.8rem;
+            }
+
+            .categories-title {
+                font-size: 24px;
+            }
+
+            .featured-articles {
+                grid-template-columns: 1fr;
+            }
+
+            .audio-section {
+                margin: 40px 10px;
+                flex-direction: column;
+            }
+
+            .audio-player {
+                margin-bottom: 30px;
+            }
+
+            .testimonial-card {
+                padding: 20px;
+            }
+        }
+
+        /* Scroll Animations */
+        [data-aos="fade-up-ios"] {
+            transform: translateY(30px);
+            opacity: 0;
+            transition-property: transform, opacity;
+        }
+
+        [data-aos="fade-up-ios"].aos-animate {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--ios-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--ios-blue);
+            border-radius: 10px;
+        }
+
+        .images-banner img {
+            margin: 101px auto;
+            display: block;
+            width: 100%;
+        }
+
+        .marquee-banner {
+            width: 100%;
+            overflow: hidden;
+            background-color: #f4f4f4;
+            border-top: 1px solid #ccc;
+            border-bottom: 1px solid #ccc;
+            white-space: nowrap;
+            padding: 10px 0;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 105s linear infinite;
+        }
+
+        .marquee-content {
+            display: flex;
+            font-size: 25px;
+            font-weight: 600;
+            color: #333;
+            /* padding-right: 100px; */
+        }
+
+        @keyframes marquee-scroll {
+            0% {
+                transform: translateX(0%);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        div#audio-section {
+            margin: 40px auto;
+        }
+
+        .article-section.aos-init.aos-animate.visible h2 {
+            background-color: transparent;
+        }
+    </style>
+
+<body>
+    <header class="site-header aos-init aos-animate" data-aos="fade-down">
+        <div class="header-container">
+            <div class="site-logo">
+                <a href="index.html">
+                    <img src="images/LAST_AJ.webp" alt="The Alternative Journalist">
+                </a>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="Editorial-opinion.html">Editorial/Opinion</a>
+                <a href="reason-to-join.html">REASONS TO JOIN</a>
+                <a href="join-us.html">Join uscu</a>
+                <a href="Advertising.html">Advertise</a>
+                <a href="about-us.html">About Us</a>
+            </nav>
+        </div>
+    </header>
+    <section class="images-banner">
+        <div class="image-container">
+            <img src="images/changes-b-new.webp" class="img-fluid" alt="img">
+        </div>
+    </section>
+    <div class="content-wrapper">
+
+        <h2 class="editorials-header">YOUR OPINIONS MATTER</h2>
+        <img class="mention-1" src="images/csssss-1.webp" alt="">
+        <div class="btn">
+            <button>Submit Your Editorails</button>
+        </div>
+        <h2 class="editorials-header mt-5">EDITORIALS</h2>
+        <div class="container-fluid">
+            <div class="editorials-grid">
+                <!-- Editorial 1 -->
+                <div class="editorial-card">
+                    <img src="images/blog.png" alt="Slavery - The Texas Rewrit" class="editorial-image">
+                    <div class="editorial-content">
+                        <h3 class="editorial-title"><a href="#">Slavery – The Texas Rewrite👀</a></h3>
+                        <p class="editorial-excerpt">The time is now; Texas is on top of it again, and we agree with
+                            Texas.
+                            It should be rewritten and we have rewritten it...</p>
+                        <a href="#" class="read-more">Continue reading</a>
+                    </div>
+                </div>
+
+                <!-- Editorial 2 -->
+                <div class="editorial-card">
+                    <div class="editorial-content">
+                        <img src="images/blog.png" alt="Slavery - The Texas Rewrite" class="editorial-image">
+                        <h3 class="editorial-title"><a href="#">Let Me See👀</a></h3>
+                        <p class="editorial-excerpt">The right in charge for 8 years after the balanced budget by the
+                            left... Was left ...to Bush the II 2000-2008 ended with a disaster...</p>
+                        <a href="#" class="read-more">Continue reading</a>
+                    </div>
+                </div>
+
+                <!-- Editorial 3 -->
+                <div class="editorial-card">
+                    <div class="editorial-content">
+                        <img src="images/blog.png" alt="Slavery - The Texas Rewrite" class="editorial-image"
+                        alt="The first 8 years" class="editorial-image">
+                        <h3 class="editorial-title"><a href="#">The first 8 years</a></h3>
+                        <p class="editorial-excerpt">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                            eiusmod
+                            tempor incididunt ut labore et dolore magna aliqua...</p>
+                        <a href="#" class="read-more">Continue reading</a>
+                    </div>
+                </div>
+
+                <!-- Editorial 4 -->
+                <div class="editorial-card">
+                    <img src="images/blog.png" alt="The Bait & Switch" class="editorial-image">
+                    <div class="editorial-content">
+                        <h3 class="editorial-title"><a href="#">The Bait & Switch👀</a></h3>
+                        <p class="editorial-excerpt">Are you as tired of this as we are Join
+                            USconsumerunion.com@gmail.com,
+                            we're for real... It is still a free country...</p>
+                        <a href="#" class="read-more">Continue reading</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="site-footer aos-init aos-animate" data-aos="fade-up">
+        <div class="footer-container">
+            <nav class="main-nav" style="display: flex; justify-content: center; align-items: center; margin: 50px 10px;">
+                <a href="index.html">Home</a>
+                <a href="Editorial-opinion.html">Editorial/Opinion</a>
+                <a href="reason-to-join.html">REASONS TO JOIN</a>
+                <a href="join-us.html">Join uscu</a>
+                <a href="Advertising.html">Advertise</a>
+                <a href="about-us.html">About Us</a>
+            </nav>
+            <p>Copyright 2025 thealternativejournalists.com All Rights Reserved.</p>
+            <a href="#" class="back-to-top" id="back-to-top" style="opacity: 1; visibility: visible;">
+                <i class="fas fa-arrow-up"></i>
+            </a>
+        </div>
+    </footer>
+</body>
+
+</html>
